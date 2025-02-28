@@ -1,0 +1,3 @@
+{{ with site.Params.plausibleAnalytics.domain }}
+  <script defer data-domain="{{ . }}" src="{{ site.Params.plausibleAnalytics.script | default "https://plausible.io/js/script.js" }}"></script>
+{{ end }}
