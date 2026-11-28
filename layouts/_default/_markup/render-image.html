@@ -78,7 +78,7 @@
 {{- $resource := "" -}}
 
 {{- if not $isRemote -}}
-  {{- $resource = or ($.Page.Resources.GetMatch $urlStr) (resources.Get $urlStr) -}}
+  {{- $resource = or ($.Page.Resources.GetMatch (strings.TrimPrefix "./" $urlStr)) (resources.Get $urlStr) -}}
 {{- end -}}
 
 
