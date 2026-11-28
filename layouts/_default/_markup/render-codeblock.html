@@ -1,6 +1,6 @@
 {{- $title := or .Attributes.title "" -}}
 {{- $lang := or .Type "text" -}}
-<div class="highlight-wrapper">
+<div class="highlight-wrapper" data-lang="{{ with .Type }}{{ lower . }}{{ end }}">
   {{- with $title -}}
     <div class="codeblock-title">
       {{- $title -}}
