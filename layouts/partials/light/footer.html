@@ -1,0 +1,27 @@
+<footer class="site-foot">
+  <div class="dither-edge dither-edge--up" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <div class="wrap foot-row">
+      <nav class="foot-nav" aria-label="Footer">
+        {{- range site.Menus.footer }}<a href="{{ .URL }}">{{ lower .Name }}</a>{{ end }}
+        {{- with site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">rss</a>{{ end }}
+        {{- range site.Menus.main }}{{ if strings.HasPrefix .URL "http" }}<a href="{{ .URL }}" target="_blank" rel="noopener">{{ lower .Name }}</a>{{ end }}{{ end -}}
+      </nav>
+      <p class="foot-meta"><span>{{ with site.Params.copyright }}{{ . | markdownify }}{{ else }}&copy; {{ now.Year }}{{ end }}</span><span class="sep">·</span><span>powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">hugo</a></span><span class="sep">·</span><span>theme: light/ivory</span></p>
+    </div>
+    <pre class="foot-prompt" aria-hidden="true">~{{ site.Title }} <span class="caret">❯</span> <span class="cursor">▍</span></pre>
+  </div>
+</footer>
+{{- if site.Params.enableSearch | default true }}
+{{- with site.Home.OutputFormats.Get "JSON" }}
+<dialog class="search" id="search" aria-label="Search" data-index="{{ .RelPermalink }}">
+  <form method="dialog" class="search-bar">
+    <span class="search-prompt" aria-hidden="true">/search</span>
+    <input type="search" id="search-q" placeholder="type to filter posts and projects" autocomplete="off" aria-label="Search query">
+    <button class="search-close" value="close" aria-label="Close">esc</button>
+  </form>
+  <ul class="search-results" id="search-results"></ul>
+</dialog>
+{{- end }}
+{{- end }}
+{{- if templates.Exists "partials/extend-footer.html" }}{{ partialCached "extend-footer.html" . }}{{ end }}
