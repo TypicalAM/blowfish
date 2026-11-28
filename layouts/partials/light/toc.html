@@ -1,0 +1,20 @@
+{{/* nested contents from light/prose toc entries; h3s hang under the preceding h2 */}}
+{{- $items := "" }}
+{{- $open := false }}
+{{- range $i, $e := . }}
+  {{- $link := printf `<a href="#%s">%s</a>` $e.id (htmlEscape $e.label) }}
+  {{- if and (eq $e.lvl 3) (gt $i 0) }}
+    {{- if not $open }}{{ $items = printf "%s<ol>" (strings.TrimSuffix "</li>" $items) }}{{ $open = true }}{{ end }}
+    {{- $items = printf `%s<li class="toc-l3">%s</li>` $items $link }}
+  {{- else }}
+    {{- if $open }}{{ $items = printf "%s</ol></li>" $items }}{{ $open = false }}{{ end }}
+    {{- $items = printf `%s<li class="toc-l2">%s</li>` $items $link }}
+  {{- end }}
+{{- end }}
+{{- if $open }}{{ $items = printf "%s</ol></li>" $items }}{{ end }}
+<aside class="toc-col">
+  <details class="toc" open>
+    <summary>{{ i18n "light.contents" | default "contents" }} <span class="toc-count">{{ printf "%02d" (len .) }}</span></summary>
+    <nav aria-label="Contents"><p class="toc-head" aria-hidden="true">{{ i18n "light.contents" | default "contents" }}</p><ol>{{ $items | safeHTML }}</ol></nav>
+  </details>
+</aside>

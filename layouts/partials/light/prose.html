@@ -1,0 +1,26 @@
+{{/* Normalise heading levels by outline depth (a body h1 opens a top-level section), add anchors, collect h2/h3 for the toc */}}
+{{- $html := string .Content }}
+{{- $anchors := partial "light/flag.html" (dict "page" . "key" "showHeadingAnchors" "scope" "article") }}
+{{- $stack := slice }}
+{{- $toc := slice }}
+{{- range findRESubmatch `(?s)<h([1-6]) id="([^"]*)">(.*?)</h[1-6]>` $html }}
+  {{- $whole := index . 0 }}
+  {{- $lvl := int (index . 1) }}
+  {{- $id := index . 2 }}
+  {{- $inner := trim (index . 3) " \n\t" }}
+  {{- $kept := slice }}
+  {{- range $stack }}{{ if lt . $lvl }}{{ $kept = $kept | append . }}{{ end }}{{ end }}
+  {{- if not (trim (plainify $inner) " \n\t") }}
+    {{- $stack = $kept }}
+    {{- $html = replace $html $whole "" 1 }}
+  {{- else }}
+    {{- $n := add (len $kept) 2 }}
+    {{- if gt $n 4 }}{{ $n = 4 }}{{ end }}
+    {{- $stack = $kept | append $lvl }}
+    {{- $a := "" }}
+    {{- if $anchors }}{{ $a = printf `<a href="#%s" class="h-anchor" aria-hidden="true" tabindex="-1">%s</a>` $id (strings.Repeat $n "#") }}{{ end }}
+    {{- $html = replace $html $whole (printf `<h%d id="%s">%s%s</h%d>` $n $id $a $inner $n) 1 }}
+    {{- if le $n 3 }}{{ $toc = $toc | append (dict "lvl" $n "id" $id "label" (plainify $inner | htmlUnescape)) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return dict "html" ($html | safeHTML) "toc" $toc }}

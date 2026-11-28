@@ -1,0 +1,12 @@
+{{- if partial "light/flag.html" (dict "page" . "key" "showPagination" "scope" "article") }}
+{{- $prev := .PrevInSection }}
+{{- $next := .NextInSection }}
+{{- if partial "light/flag-default.html" (dict "page" . "key" "invertPagination" "scope" "article") }}{{ $t := $prev }}{{ $prev = $next }}{{ $next = $t }}{{ end }}
+{{- $showDate := partial "light/flag.html" (dict "page" . "key" "showDate" "scope" "article") }}
+{{- if or $prev $next }}
+<nav class="prevnext" aria-label="More posts">
+  {{- with $prev }}<a class="pn pn--prev" href="{{ .RelPermalink }}"><span class="pn-label">← previous</span><span class="pn-title">{{ .Title | emojify }}</span>{{ if $showDate }}<span class="pn-date">{{ .Date | time.Format (site.Params.dateFormat | default ":date_long") }}</span>{{ end }}</a>{{ else }}<span class="pn pn--prev pn--empty"></span>{{ end }}
+  {{- with $next }}<a class="pn pn--next" href="{{ .RelPermalink }}"><span class="pn-label">next →</span><span class="pn-title">{{ .Title | emojify }}</span>{{ if $showDate }}<span class="pn-date">{{ .Date | time.Format (site.Params.dateFormat | default ":date_long") }}</span>{{ end }}</a>{{ else }}<span class="pn pn--next pn--empty"></span>{{ end }}
+</nav>
+{{- end }}
+{{- end }}
