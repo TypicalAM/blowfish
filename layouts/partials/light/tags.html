@@ -1,0 +1,1 @@
+{{- with .GetTerms "tags" }}<div class="card-tags">{{ range sort . "RelPermalink" }}<a class="tag" href="{{ .RelPermalink }}">#{{ path.Base .RelPermalink }}</a>{{ end }}</div>{{ end -}}

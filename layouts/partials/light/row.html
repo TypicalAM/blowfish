@@ -1,0 +1,10 @@
+<article class="row">
+  {{- with partial "light/cover.html" . }}
+  <div class="row-media"><img src="{{ partial "light/cover-url.html" (dict "img" . "width" "600x") }}" alt="" loading="lazy" data-dither></div>
+  {{- end }}
+  <div class="row-body">
+    <h3 class="row-title"><a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a></h3>
+    <p class="meta">{{ partial "light/meta.html" . }}</p>
+    {{ partial "light/tags.html" . }}
+  </div>
+</article>

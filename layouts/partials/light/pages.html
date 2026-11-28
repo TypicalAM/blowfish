@@ -1,0 +1,6 @@
+{{/* card grid for a flat page list (home) */}}
+<div class="grid">
+  {{- range $i, $p := . }}
+  {{ partial "light/card.html" (dict "page" $p "idx" (add $i 1)) }}
+  {{- end }}
+</div>

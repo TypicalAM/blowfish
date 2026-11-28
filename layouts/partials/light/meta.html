@@ -1,0 +1,8 @@
+{{- $bits := slice }}
+{{- if and .Date (partial "light/flag.html" (dict "page" . "key" "showDate" "scope" "article")) }}
+{{- $bits = $bits | append (printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date | time.Format (site.Params.dateFormat | default ":date_long"))) }}
+{{- end }}
+{{- if partial "light/flag.html" (dict "page" . "key" "showReadingTime" "scope" "article") }}
+{{- $bits = $bits | append (printf `<span>%s</span>` (i18n "article.reading_time" .ReadingTime)) }}
+{{- end }}
+{{- delimit $bits `<span class="sep">/</span>` | safeHTML -}}

@@ -1,15 +1,23 @@
 {{ define "main" }}
-  {{ if .Site.Params.homepage.layoutSwitcher | default false }}
-    {{ partial "home/layout-switcher.html" . }}
-  {{ else }}
-    {{ $partial := print "home/" .Site.Params.homepage.layout ".html" }}
-    {{ if templates.Exists ( printf "partials/%s" $partial ) }}
-      {{ partial $partial . }}
-    {{ else }}
-      {{ partial "home/profile.html" . }}
-    {{ end }}
-  {{ end }}
-  <section>
-    {{ partial "recent-articles/main.html" . }}
-  </section>
+{{- $hp := site.Params.homepage }}
+{{- $pages := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) }}
+{{- $pages = first ($hp.showRecentItems | default 5) $pages }}
+<header class="home-head wrap">
+  <h1 class="home-title">{{ site.Title }}</h1>
+</header>
+{{- with .Content }}
+<div class="wrap"><div class="lede prose home-lede">{{ . }}</div></div>
+{{- end }}
+{{- if $hp.showRecent | default true }}
+<section class="wrap section section--home">
+  <div class="section-head">
+    <h2 class="section-title">{{ i18n "shortcode.recent_articles" | default "Recent" }}</h2>
+    <span class="section-note">{{ printf "%02d" (len $pages) }} entries</span>
+  </div>
+  {{ partial "light/pages.html" $pages }}
+  {{- if $hp.showMoreLink | default true }}
+  <div class="more"><a class="btn" href="{{ $hp.showMoreLinkDest | default "/posts" | relURL }}">{{ lower (i18n "recent.show_more" | default "show more") }} <span aria-hidden="true">→</span></a></div>
+  {{- end }}
+</section>
+{{- end }}
 {{ end }}

@@ -1,0 +1,34 @@
+{{/* dict "page" p "scope" "list"|"term": paginate like Blowfish (date groups, or by weight) and render cards or rows */}}
+{{- $p := .page }}
+{{- $cards := partial "light/flag-default.html" (dict "page" $p "key" "cardView" "scope" .scope) }}
+{{- $byWeight := partial "light/flag-default.html" (dict "page" $p "key" "orderByWeight" "scope" .scope) }}
+{{- $byYear := and (not $byWeight) (partial "light/flag.html" (dict "page" $p "key" "groupByYear" "scope" .scope)) }}
+{{- $groups := slice }}
+{{- $pag := false }}
+{{- if $byWeight }}
+  {{- $pag = $p.Paginate $p.Pages.ByWeight }}
+  {{- $groups = slice (dict "Key" "" "Pages" $pag.Pages) }}
+{{- else }}
+  {{- $pag = $p.Paginate ($p.Pages.GroupByDate "2006") }}
+  {{- range $pag.PageGroups }}{{ $groups = $groups | append (dict "Key" .Key "Pages" .Pages) }}{{ end }}
+{{- end }}
+<section class="wrap section">
+{{- if $cards }}
+  {{- $i := 0 }}
+  <div class="grid">
+  {{- range $groups }}{{ range .Pages }}{{ $i = add $i 1 }}
+  {{ partial "light/card.html" (dict "page" . "idx" $i) }}
+  {{- end }}{{ end }}
+  </div>
+{{- else }}
+  {{- if not $byYear }}<div class="rows">{{ end }}
+  {{- range $groups }}
+    {{- if $byYear }}<h2 class="year"><span>{{ .Key }}</span></h2>
+<div class="rows">{{ end }}
+    {{- range .Pages }}{{ partial "light/row.html" . }}{{ end }}
+    {{- if $byYear }}</div>{{ end }}
+  {{- end }}
+  {{- if not $byYear }}</div>{{ end }}
+{{- end }}
+  {{ partial "light/pager.html" $pag }}
+</section>

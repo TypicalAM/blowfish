@@ -1,0 +1,8 @@
+{{/* Blowfish's feature image lookup; returns a resource or false */}}
+{{- $img := false }}
+{{- $images := .Resources.ByType "image" }}
+{{- with $images.GetMatch "*feature*" }}{{ $img = . }}{{ end }}
+{{- if not $img }}{{ with $images.GetMatch "{*cover*,*thumbnail*}" }}{{ $img = . }}{{ end }}{{ end }}
+{{- if not $img }}{{ with site.Params.defaultFeaturedImage }}{{ $img = resources.Get . }}{{ end }}{{ end }}
+{{- if .Params.hideFeatureImage }}{{ $img = false }}{{ end }}
+{{- return $img }}

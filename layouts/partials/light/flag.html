@@ -1,0 +1,6 @@
+{{/* dict "page" p "key" "showDate" "scope" "article": front matter (false included) beats site params, default true */}}
+{{- $k := lower .key }}
+{{- $v := true }}
+{{- with index site.Params (lower .scope) }}{{ if isset . $k }}{{ $v = index . $k }}{{ end }}{{ end }}
+{{- if isset .page.Params $k }}{{ $v = index .page.Params $k }}{{ end }}
+{{- return $v }}

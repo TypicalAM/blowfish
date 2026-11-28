@@ -1,0 +1,11 @@
+<header class="page-head">
+  <div class="dither-field dither-field--head" aria-hidden="true"><canvas data-dither-field="sweep"></canvas></div>
+  <div class="wrap">
+    <p class="eyebrow">{{ .eyebrow }}</p>
+    <h1 class="page-title">{{ .title }}</h1>
+    {{- with .intro }}
+    <div class="lede prose">{{ . }}</div>
+    {{- end }}
+  </div>
+</header>
+<div class="dither-rule" aria-hidden="true"></div>

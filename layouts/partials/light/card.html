@@ -1,0 +1,15 @@
+{{- $p := .page }}
+{{- $meta := partial "light/meta.html" $p }}
+<article class="card">
+  {{- with partial "light/cover.html" $p }}
+  <div class="card-media"><img src="{{ partial "light/cover-url.html" (dict "img" . "width" "600x") }}" alt="" loading="lazy" data-dither></div>
+  {{- end }}
+  <div class="card-body">
+    <span class="card-idx">{{ printf "%02d" .idx }}</span>
+    <h3 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | emojify }}</a></h3>
+    {{- with $meta }}
+    <p class="meta">{{ . }}</p>
+    {{- end }}
+    {{ partial "light/tags.html" $p }}
+  </div>
+</article>

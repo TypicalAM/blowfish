@@ -1,0 +1,6 @@
+{{/* like light/flag.html but defaults to false */}}
+{{- $k := lower .key }}
+{{- $v := false }}
+{{- with index site.Params (lower .scope) }}{{ if isset . $k }}{{ $v = index . $k }}{{ end }}{{ end }}
+{{- if isset .page.Params $k }}{{ $v = index .page.Params $k }}{{ end }}
+{{- return $v }}

@@ -1,0 +1,4 @@
+{{/* dict "img" resource "width" "600x": resized url unless optimisation is off or the image is an svg */}}
+{{- $r := .img }}
+{{- if not (or site.Params.disableImageOptimization (eq $r.MediaType.SubType "svg")) }}{{ $r = $r.Resize .width }}{{ end }}
+{{- return $r.RelPermalink }}

@@ -1,0 +1,7 @@
+{{- if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+  {{- with .Prev }}<a class="btn" href="{{ .URL }}"><span aria-hidden="true">←</span> newer</a>{{ end }}
+  <span class="pager-pos">{{ printf "%02d / %02d" .PageNumber .TotalPages }}</span>
+  {{- with .Next }}<a class="btn" href="{{ .URL }}">older <span aria-hidden="true">→</span></a>{{ end }}
+</nav>
+{{- end }}
